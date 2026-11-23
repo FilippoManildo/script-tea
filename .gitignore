@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+
+# Build / bundler
+dist/
+out/
+release/
+.vite/
+*.tsbuildinfo
+*.js.map
+*.d.ts.map
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# App data / SQLite
+*.sqlite
+*.sqlite-journal
+*.db
+*.db-journal
+.data/
+
+# Models / weights
+models/
+*.gguf
+*.bin
+*.safetensors
+
+# Python (future LoRA / workers)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Logs / cache
+*.log
+.npm/
+.cache/
+coverage/
+.turbo/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE (optional local)
+.idea/
+*.swp
+*~
+
+# Cursor + project docs (local for now; not versioned)
+.cursor/
+docs/
