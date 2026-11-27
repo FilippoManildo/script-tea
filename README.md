@@ -1,47 +1,45 @@
 # script-tea
 
-App locale per digitalizzare appunti manoscritti e annotazioni su slide (PDF): da pagina a IR strutturato, review umana, export Markdown e LaTeX.
+Local-first app to digitize handwritten notes and slide annotations (PDF): page → structured IR → human review → Markdown / LaTeX export.
 
-## Problema
+## Status
 
-Gli appunti a mano (foglio o ink sulle slide) restano poco riutilizzabili. La riscrittura manuale è lenta; i tool cloud hanno limiti di privacy e costo; l’OCR generico spesso fallisce sulla calligrafia personale.
+**Design phase.** Product and architecture decisions are settled; application code is not implemented yet.
 
-## Differenziazione
+## Problem
 
-1. **Local-first** — runtime Ollama nativo o Docker locale (niente cloud obbligatorio in MVP)
-2. **Annotazioni su slide** come first-class (separare/fondere stampato + handwriting)
-3. **Output tipografico via app** — il modello emette IR JSON; Markdown/LaTeX li produce un renderer deterministico
-4. **Personalizzazione handwriting** (LoRA da correzioni) — post-MVP; già in MVP si raccolgono le correzioni in review
+Handwritten notes (on paper or ink on slides) are hard to reuse. Manual rewriting is slow; cloud tools raise privacy and cost concerns; generic OCR often fails on personal handwriting.
 
-## Stack previsto
+## Differentiation
 
-| Area | Scelta |
+1. **Local-first** — native Ollama or local Docker (no required cloud in the MVP)
+2. **Slide annotations as first-class** — separate / merge printed content and handwriting
+3. **Typographic output in the app** — the model emits IR JSON; Markdown and LaTeX are produced by a deterministic renderer
+4. **Handwriting personalization** (LoRA from corrections) — post-MVP; the MVP already collects corrections during review
+
+## Planned stack
+
+| Area | Choice |
 |------|--------|
 | Desktop | Electron (TypeScript) |
-| UI | Vue 3 + PrimeVue + PrimeFlex (web in JavaScript all’inizio) |
-| Core / API / inferenza | TypeScript / Node |
-| Runtime modelli | Ollama **o** Docker locale |
-| Persistenza | cartella progetto (PDF, IR, export) + SQLite (indice, job, settings) |
+| UI | Vue 3 + PrimeVue + PrimeFlex (web in JavaScript at first) |
+| Core / API / inference | TypeScript / Node |
+| Model runtime | Ollama **or** local Docker |
+| Persistence | project folder (PDF, IR, exports) + SQLite (index, jobs, settings) |
 
-## Layout monorepo
+## Planned monorepo layout
 
 ```
-packages/core         # pipeline, IR types, renderer MD/TeX
-packages/inference    # InferenceClient + adapter ollama | docker
-packages/api          # superficie comandi (HTTP e bridge IPC)
+packages/core         # pipeline, IR types, MD/TeX renderer
+packages/inference    # InferenceClient + ollama | docker adapters
+packages/api          # command surface (HTTP and IPC bridge)
 apps/web              # Vue 3 + PrimeVue
 apps/desktop          # Electron shell
-docker/               # api + web senza Electron
+docker/               # api + web without Electron
 ```
 
-## Scope MVP
+## MVP scope
 
-**In scope:** PDF → pagine → IR; tier modelli locali gestiti dall’app; coda job + progress; review side-by-side; export Markdown (+ LaTeX base); path Electron e Docker-web con lo stesso core.
+**In scope:** PDF → pages → IR; local model tiers managed by the app; async job queue + progress; side-by-side review; Markdown export (+ basic LaTeX); Electron and Docker-web paths sharing the same core.
 
-**Fuori scope MVP:** BYOK/cloud, training LoRA automatico, merge intelligente di slide incrementali, temi renderer avanzati, worker Python, Tauri.
-
-## Stato
-
-Bootstrap documentazione e regole Cursor. Nessuna feature applicativa ancora implementata.
-
-Decisioni di prodotto e architettura: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**Out of scope for MVP:** BYOK / cloud, automatic LoRA training, smart incremental-slide merge, advanced renderer themes, Python workers, Tauri.
